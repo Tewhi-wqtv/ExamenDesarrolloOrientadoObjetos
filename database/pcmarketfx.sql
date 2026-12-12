@@ -21,7 +21,7 @@ CREATE TABLE componente (
     marca VARCHAR(100) NOT NULL,
     nombre VARCHAR(100) NOT NULL,
     precio_base INT NOT NULL CHECK (precio_base BETWEEN 1 AND 10000000),
-    categoria ENUM('CPU','GPU','RAM','ALM','MB','PSU','REF','GAB') NOT NULL,
+    categoria ENUM('CPU', 'GPU', 'Almacenamiento', 'Placas Madre', 'Fuente de poder', 'Refrigeracion', 'Gabinetes') NOT NULL,
     descripcion VARCHAR(255) NOT NULL,
     condicion  ENUM('Nuevo','Usado','Reacondicionado') NOT NULL,
     fecha_publicacion DATE NOT NULL DEFAULT (CURRENT_DATE),
@@ -33,7 +33,7 @@ CREATE TABLE componente (
 CREATE TABLE componente_familia_a (
     codigo VARCHAR(8) PRIMARY KEY,
     tecnologia_conexion VARCHAR(100) NOT NULL,
-    temperatura_maxima INT NOT NULL CHECK (temperatura_maxima BETWEEN 0 AND 120),
+    temperatura_maxima DECIMAL(5,2) NOT NULL CHECK (temperatura_maxima BETWEEN 0 AND 120),
     FOREIGN KEY (codigo) REFERENCES componente(codigo) ON DELETE CASCADE
 );
 
