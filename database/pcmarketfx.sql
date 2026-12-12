@@ -21,7 +21,7 @@ CREATE TABLE componente (
     marca VARCHAR(100) NOT NULL,
     nombre VARCHAR(100) NOT NULL,
     precio_base INT NOT NULL CHECK (precio_base BETWEEN 1 AND 10000000),
-    categoria ENUM('CPU', 'GPU', 'Almacenamiento', 'Placas Madre', 'Fuente de poder', 'Refrigeracion', 'Gabinetes') NOT NULL,
+    categoria ENUM('CPU', 'GPU','RAM', 'Almacenamiento', 'Placas madre', 'Fuente de poder', 'Refrigeración', 'Gabinetes') NOT NULL,
     descripcion VARCHAR(255) NOT NULL,
     condicion  ENUM('Nuevo','Usado','Reacondicionado') NOT NULL,
     fecha_publicacion DATE NOT NULL DEFAULT (CURRENT_DATE),
