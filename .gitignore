@@ -40,3 +40,5 @@ build/
 ### Configuracion local de IntelliJ ###
 .idea/
 out/
+db.properties
+### Configuracion local de IntelliJ ###

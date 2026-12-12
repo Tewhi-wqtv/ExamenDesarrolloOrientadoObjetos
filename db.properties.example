@@ -1,0 +1,3 @@
+db.url=jdbc:mysql://localhost:3306/pcmarketfx
+db.usuario=root
+db.contrasena=tu_contraseña
