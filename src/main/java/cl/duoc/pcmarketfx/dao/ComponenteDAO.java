@@ -142,4 +142,46 @@ public class ComponenteDAO {
             Conexion.cerrarConexion(conexion);
         }
     }
+
+    public Componente crearDesdeFila(ResultSet rs, Proveedor proveedor) throws SQLException {
+        String codigo = rs.getString("codigo");
+        String estado = rs.getString("estado");
+        String marca = rs.getString("marca");
+        String nombre = rs.getString("nombre");
+        int precioBase = rs.getInt("precio_base");
+        String categoria = rs.getString("categoria");
+        String descripcion = rs.getString("descripcion");
+        String condicion = rs.getString("condicion");
+        LocalDate fecha = rs.getDate("fecha_publicacion").toLocalDate();
+        String dimensiones = rs.getString("dimensiones");
+
+        if (rs.getString("tecnologia_conexion") != null) {
+            return new ComponenteOperacion(codigo, proveedor, estado, marca, nombre, precioBase, categoria, descripcion, condicion, fecha, dimensiones, rs.getString("tecnologia_conexion"), rs.getDouble("temperatura_maxima"));
+        } else {
+            return new ComponenteSoporte(codigo, proveedor, estado, marca, nombre, precioBase, categoria, descripcion, condicion, fecha, dimensiones, rs.getString("formato_fisico"), rs.getString("material_principal"), rs.getString("compatibilidad_montaje"));
+        }
+    }
+    public List<Componente> listar() throws SQLException {
+        String sql = "SELECT c.*, a.tecnologia_conexion, a.temperatura_maxima, "
+                + "b.formato_fisico, b.material_principal, b.compatibilidad_montaje "
+                + "FROM componente c "
+                + "LEFT JOIN componente_familia_a a ON c.codigo = a.codigo "
+                + "LEFT JOIN componente_familia_b b ON c.codigo = b.codigo "
+                + "ORDER BY c.codigo";
+        List<Componente> lista = new ArrayList<>();
+        ProveedorDAO proveedorDAO = new ProveedorDAO();
+
+        try (Connection conexion = Conexion.obtenerConexion();
+             PreparedStatement ps = conexion.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+                Proveedor proveedor = proveedorDAO.buscarPorId(rs.getString("id_proveedor"));
+                lista.add(crearDesdeFila(rs, proveedor));
+
+            }
+        }
+        return lista;
+    }
 }
+
