@@ -14,7 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.time.LocalDate;
 
-public class ComponenteDAO {
+public class ComponenteDAO implements IComponenteDAO {
 
     private String obtenerPrefijo(String categoria) {
         switch (categoria) {

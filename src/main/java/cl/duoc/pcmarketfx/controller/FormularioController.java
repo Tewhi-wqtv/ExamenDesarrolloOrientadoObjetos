@@ -1,12 +1,10 @@
 package cl.duoc.pcmarketfx.controller;
 
 import cl.duoc.pcmarketfx.dao.ComponenteDAO;
-import cl.duoc.pcmarketfx.dao.ProveedorDAO;
 import cl.duoc.pcmarketfx.model.Componente;
 import cl.duoc.pcmarketfx.model.ComponenteOperacion;
 import cl.duoc.pcmarketfx.model.ComponenteSoporte;
 import cl.duoc.pcmarketfx.model.Proveedor;
-
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -16,8 +14,8 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import javafx.util.StringConverter;
-
 import java.sql.SQLException;
+import cl.duoc.pcmarketfx.repository.ProveedorRepository;
 
 public class FormularioController {
 
@@ -49,7 +47,7 @@ public class FormularioController {
 
     // ===== Datos del controlador =====
     private final ComponenteDAO componenteDAO = new ComponenteDAO();
-    private final ProveedorDAO proveedorDAO = new ProveedorDAO();
+    private final ProveedorRepository proveedorRepository = new ProveedorRepository();
     private Componente componenteEditar;
     private boolean guardado = false;
 
@@ -80,7 +78,7 @@ public class FormularioController {
         });
 
         try {
-            cmbProveedor.setItems(FXCollections.observableArrayList(proveedorDAO.listar()));
+            cmbProveedor.setItems(FXCollections.observableArrayList(proveedorRepository.listar()));
         } catch (SQLException e) {
             lblMensaje.setText("No se pudieron cargar los proveedores: " + e.getMessage());
         }
