@@ -1,16 +1,174 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
-<?import javafx.scene.control.Button?>
-<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="cl.duoc.pcmarketfx.HelloController">
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
-    </padding>
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.pcmarketfx.controller.MainController"
+            prefWidth="1200" prefHeight="750"
+            stylesheets="@estilos.css"
+            styleClass="ventana-principal">
 
-    <Label fx:id="welcomeText"/>
-    <Button text="Hello!" onAction="#onHelloButtonClick"/>
-</VBox>
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="20"
+              styleClass="encabezado">
+
+            <padding>
+                <Insets top="20" right="25" bottom="20" left="25"/>
+            </padding>
+
+            <Label text="PCMarketFX" styleClass="logo"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Label text="Gestión de componentes"
+                   styleClass="subtitulo"/>
+
+        </HBox>
+    </top>
+
+    <left>
+        <VBox prefWidth="220" spacing="15"
+              styleClass="menu-lateral">
+
+            <padding>
+                <Insets top="25" right="20" bottom="25" left="20"/>
+            </padding>
+
+            <Label text="MENÚ PRINCIPAL"
+                   styleClass="titulo-menu"/>
+
+            <Label text="Componentes"
+                   maxWidth="Infinity"
+                   alignment="CENTER"
+                   styleClass="boton-menu-activo"/>
+
+            <Separator/>
+
+            <Button fx:id="btnRegistrar"
+                    text="Registrar componente"
+                    maxWidth="Infinity"
+                    styleClass="boton-registrar"/>
+
+            <Button fx:id="btnEditar"
+                    text="Editar componente"
+                    maxWidth="Infinity"
+                    styleClass="boton-menu"/>
+
+            <Button fx:id="btnEliminar"
+                    text="Eliminar componente"
+                    maxWidth="Infinity"
+                    styleClass="boton-eliminar"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <Label text="PCMarketFX"
+                   styleClass="titulo-menu"/>
+
+            <Label text="Gestión de hardware"
+                   styleClass="texto-secundario"/>
+
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="20"
+              styleClass="contenido-principal">
+
+            <padding>
+                <Insets top="25" right="25" bottom="25" left="25"/>
+            </padding>
+
+            <VBox spacing="5">
+
+                <Label text="Componentes registrados"
+                       styleClass="titulo-principal"/>
+
+                <Label text="Administra las publicaciones de tus proveedores"
+                       styleClass="texto-secundario"/>
+
+            </VBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="10"
+                  styleClass="barra-busqueda">
+
+                <Label text="Buscar:"
+                       styleClass="texto-secundario"/>
+
+                <TextField fx:id="txtBuscar"
+                           promptText="Buscar por ID o proveedor..."
+                           HBox.hgrow="ALWAYS"/>
+
+                <Button fx:id="btnLimpiar"
+                        text="Limpiar"
+                        styleClass="boton-menu"/>
+
+            </HBox>
+
+            <TableView fx:id="tablaComponentes"
+                       VBox.vgrow="ALWAYS"
+                       styleClass="tabla-componentes">
+
+                <columns>
+
+                    <TableColumn fx:id="colId"
+                                 text="ID"
+                                 prefWidth="130"/>
+
+                    <TableColumn fx:id="colTipo"
+                                 text="Tipo"
+                                 prefWidth="220"/>
+
+                    <TableColumn fx:id="colProveedor"
+                                 text="Proveedor"
+                                 prefWidth="200"/>
+
+                    <TableColumn fx:id="colEstado"
+                                 text="Estado"
+                                 prefWidth="140"/>
+
+                    <TableColumn fx:id="colPrecio"
+                                 text="Precio final"
+                                 prefWidth="160"/>
+
+                </columns>
+
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                </columnResizePolicy>
+
+                <placeholder>
+                    <Label text="No hay componentes registrados"/>
+                </placeholder>
+
+            </TableView>
+
+            <Label fx:id="lblMensaje"
+                   text="Sistema listo."
+                   styleClass="mensaje"/>
+
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER_LEFT"
+              styleClass="pie-pagina">
+
+            <padding>
+                <Insets top="12" right="25" bottom="12" left="25"/>
+            </padding>
+
+            <Label text="PCMarketFX | Sistema de gestión"
+                   styleClass="texto-secundario"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Label text="Versión 1.0"
+                   styleClass="texto-secundario"/>
+
+        </HBox>
+    </bottom>
+
+</BorderPane>
