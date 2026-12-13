@@ -1,6 +1,6 @@
 package cl.duoc.pcmarketfx.controller;
 
-import cl.duoc.pcmarketfx.dao.ComponenteDAO;
+
 import cl.duoc.pcmarketfx.model.Componente;
 import cl.duoc.pcmarketfx.model.ComponenteOperacion;
 import cl.duoc.pcmarketfx.model.ComponenteSoporte;
@@ -16,6 +16,7 @@ import javafx.stage.Stage;
 import javafx.util.StringConverter;
 import java.sql.SQLException;
 import cl.duoc.pcmarketfx.repository.ProveedorRepository;
+import cl.duoc.pcmarketfx.repository.ComponenteRepository;
 
 public class FormularioController {
 
@@ -46,8 +47,7 @@ public class FormularioController {
     @FXML private Button btnCancelar;
 
     // ===== Datos del controlador =====
-    private final ComponenteDAO componenteDAO = new ComponenteDAO();
-    private final ProveedorRepository proveedorRepository = new ProveedorRepository();
+    private final ComponenteRepository componenteRepository = new ComponenteRepository();    private final ProveedorRepository proveedorRepository = new ProveedorRepository();
     private Componente componenteEditar;
     private boolean guardado = false;
 
@@ -175,12 +175,12 @@ public class FormularioController {
     private void registrar(int precio) throws SQLException {
         if (panelOperacion.isVisible()) {
             double temperatura = leerDecimal(txtTemperatura.getText(), "La temperatura");
-            componenteDAO.insertarOperacion(cmbProveedor.getValue(), txtMarca.getText().trim(),
+            componenteRepository.insertarOperacion(cmbProveedor.getValue(), txtMarca.getText().trim(),
                     txtNombre.getText().trim(), precio, cmbCategoria.getValue(),
                     txtDescripcion.getText().trim(), cmbCondicion.getValue(),
                     txtDimensiones.getText().trim(), txtTecnologia.getText().trim(), temperatura);
         } else {
-            componenteDAO.insertarSoporte(cmbProveedor.getValue(), txtMarca.getText().trim(),
+            componenteRepository.insertarSoporte(cmbProveedor.getValue(), txtMarca.getText().trim(),
                     txtNombre.getText().trim(), precio, cmbCategoria.getValue(),
                     txtDescripcion.getText().trim(), cmbCondicion.getValue(),
                     txtDimensiones.getText().trim(), txtFormato.getText().trim(),
@@ -207,7 +207,7 @@ public class FormularioController {
             sop.setCompatibilidadMontaje(txtCompatibilidad.getText().trim());
         }
 
-        componenteDAO.actualizar(componenteEditar);
+        componenteRepository.actualizar(componenteEditar);
     }
 
 
