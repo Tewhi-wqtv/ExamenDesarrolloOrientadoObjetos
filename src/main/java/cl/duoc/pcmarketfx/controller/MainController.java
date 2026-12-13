@@ -23,21 +23,33 @@ import java.util.List;
 
 public class MainController {
 
-    @FXML private TableView<Componente> tablaComponentes;
-    @FXML private TableColumn<Componente, String> colId;
-    @FXML private TableColumn<Componente, String> colTipo;
-    @FXML private TableColumn<Componente, String> colProveedor;
-    @FXML private TableColumn<Componente, String> colEstado;
-    @FXML private TableColumn<Componente, Number> colPrecio;
+    @FXML
+    private TableView<Componente> tablaComponentes;
+    @FXML
+    private TableColumn<Componente, String> colId;
+    @FXML
+    private TableColumn<Componente, String> colTipo;
+    @FXML
+    private TableColumn<Componente, String> colProveedor;
+    @FXML
+    private TableColumn<Componente, String> colEstado;
+    @FXML
+    private TableColumn<Componente, Number> colPrecio;
 
-    @FXML private TextField txtBuscar;
+    @FXML
+    private TextField txtBuscar;
 
-    @FXML private Button btnRegistrar;
-    @FXML private Button btnEditar;
-    @FXML private Button btnEliminar;
-    @FXML private Button btnLimpiar;
+    @FXML
+    private Button btnRegistrar;
+    @FXML
+    private Button btnEditar;
+    @FXML
+    private Button btnEliminar;
+    @FXML
+    private Button btnLimpiar;
 
-    @FXML private Label lblMensaje;
+    @FXML
+    private Label lblMensaje;
 
     private final ObservableList<Componente> componentes =
             FXCollections.observableArrayList();
