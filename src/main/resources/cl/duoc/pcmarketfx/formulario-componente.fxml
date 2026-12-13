@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="cl.duoc.pcmarketfx.controller.FormularioController"
+      spacing="15.0" prefWidth="520.0"
+      styleClass="ventana-principal"
+      stylesheets="@estilos.css">
+
+    <padding>
+        <Insets top="20.0" right="25.0" bottom="20.0" left="25.0"/>
+    </padding>
+
+    <Label fx:id="lblTitulo" text="Registrar componente" styleClass="titulo-principal"/>
+
+
+    <GridPane hgap="12.0" vgap="10.0">
+        <Label text="Proveedor:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbProveedor" prefWidth="300.0" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Categoría:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbCategoria" prefWidth="300.0" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Marca:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtMarca" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Nombre:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtNombre" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+
+        <Label text="Precio base:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtPrecio" promptText="Entre 1 y 10.000.000" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+        <Label text="Descripción:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtDescripcion" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+        <Label text="Condición:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbCondicion" prefWidth="300.0" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+
+        <Label text="Dimensiones:" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtDimensiones" promptText="Ej: 24 x 12 x 4 cm" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+
+        <Label fx:id="lblEstado" text="Estado:" GridPane.rowIndex="8" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbEstado" prefWidth="300.0" GridPane.rowIndex="8" GridPane.columnIndex="1"/>
+
+    </GridPane>
+
+    <VBox fx:id="panelOperacion" spacing="10.0" visible="false" managed="false">
+        <Label text="Datos de operación" styleClass="titulo-menu"/>
+        <GridPane hgap="12.0" vgap="10.0">
+            <Label text="Tecnología conexión:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtTecnologia" promptText="Ej: PCIe 4.0" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="Temperatura máx. (°C):" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtTemperatura" promptText="Entre 0 y 120" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+        </GridPane>
+    </VBox>
+
+
+    <VBox fx:id="panelSoporte" spacing="10.0" visible="false" managed="false">
+        <Label text="Datos de soporte" styleClass="titulo-menu"/>
+        <GridPane hgap="12.0" vgap="10.0">
+            <Label text="Formato físico:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtFormato" promptText="Ej: ATX" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="Material principal:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtMaterial" promptText="Ej: Acero" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <Label text="Compatibilidad montaje:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtCompatibilidad" promptText="Ej: ATX / Micro-ATX" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+        </GridPane>
+    </VBox>
+
+    <Label fx:id="lblMensaje" styleClass="mensaje" wrapText="true"/>
+
+    <HBox spacing="10.0" alignment="CENTER_RIGHT">
+        <Button fx:id="btnCancelar" text="Cancelar" styleClass="boton-menu" onAction="#cancelar"/>
+        <Button fx:id="btnGuardar" text="Guardar" styleClass="boton-registrar" onAction="#guardar"/>
+    </HBox>
+
+</VBox>
