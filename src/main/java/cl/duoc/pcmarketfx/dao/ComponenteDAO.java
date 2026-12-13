@@ -183,5 +183,87 @@ public class ComponenteDAO {
         }
         return lista;
     }
+    public Componente buscarPorCodigo(String codigo) throws SQLException {
+        String sql = "SELECT c.*, a.tecnologia_conexion, a.temperatura_maxima, " + "b.formato_fisico, b.material_principal, b.compatibilidad_montaje " + "FROM componente c " + "LEFT JOIN componente_familia_a a ON c.codigo = a.codigo " + "LEFT JOIN componente_familia_b b ON c.codigo = b.codigo " + "WHERE c.codigo = ?";
+        ProveedorDAO proveedorDAO = new ProveedorDAO();
+
+        try (Connection conexion = Conexion.obtenerConexion();
+             PreparedStatement ps = conexion.prepareStatement(sql)) {
+
+            ps.setString(1, codigo);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    Proveedor proveedor = proveedorDAO.buscarPorId(rs.getString("id_proveedor"));
+                    return crearDesdeFila(rs, proveedor);
+                }
+            }
+        }
+        return null;
+    }
+    public void eliminar(String codigo) throws SQLException {
+        String sql = "DELETE FROM componente WHERE codigo = ?";
+
+        try (Connection conexion = Conexion.obtenerConexion();
+             PreparedStatement ps = conexion.prepareStatement(sql)) {
+            ps.setString(1, codigo);
+            int filas = ps.executeUpdate();
+            if (filas == 0) {
+                throw new SQLException("No existe el componente con código " + codigo);
+            }
+        }
+    }
+
+
+    public void actualizar(Componente c) throws SQLException {
+        String sqlBase = "UPDATE componente SET id_proveedor = ?, estado = ?, marca = ?, nombre = ?, precio_base = ?, descripcion = ?, condicion = ?, dimensiones = ? WHERE codigo = ?";
+
+        Connection conexion = Conexion.obtenerConexion();
+        try {
+            conexion.setAutoCommit(false);
+
+            try (PreparedStatement ps = conexion.prepareStatement(sqlBase)) {
+                ps.setString(1, c.getProveedor().getIdProveedor());
+                ps.setString(2, c.getEstado());
+                ps.setString(3, c.getMarca());
+                ps.setString(4, c.getNombreProducto());
+                ps.setInt(5, c.getPrecioBase());
+                ps.setString(6, c.getDescripcion());
+                ps.setString(7, c.getCondicion());
+                ps.setString(8, c.getDimensiones());
+                ps.setString(9, c.getIdComponente());
+                if (ps.executeUpdate() == 0) {
+                    throw new SQLException("No existe el componente con código " + c.getIdComponente());
+                }
+            }
+
+            if (c instanceof ComponenteOperacion op) {
+                String sqlA = "UPDATE componente_familia_a SET tecnologia_conexion = ?, temperatura_maxima = ? WHERE codigo = ?";
+                try (PreparedStatement ps = conexion.prepareStatement(sqlA)) {
+                    ps.setString(1, op.getTecnologiaConexion());
+                    ps.setDouble(2, op.getTemperaturaMaxima());
+                    ps.setString(3, op.getIdComponente());
+                    ps.executeUpdate();
+                }
+            } else if (c instanceof ComponenteSoporte sop) {
+                String sqlB = "UPDATE componente_familia_b SET formato_fisico = ?, material_principal = ?, compatibilidad_montaje = ? WHERE codigo = ?";
+                try (PreparedStatement ps = conexion.prepareStatement(sqlB)) {
+                    ps.setString(1, sop.getFormatoFisico());
+                    ps.setString(2, sop.getMaterialPrincipal());
+                    ps.setString(3, sop.getCompatibilidadMontaje());
+                    ps.setString(4, sop.getIdComponente());
+                    ps.executeUpdate();
+                }
+            }
+
+
+            conexion.commit();
+        } catch (SQLException e) {
+            conexion.rollback();
+            throw e;
+        } finally {
+            Conexion.cerrarConexion(conexion);
+        }
+    }
 }
 
