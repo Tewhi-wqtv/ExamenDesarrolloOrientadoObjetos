@@ -8,6 +8,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.sql.SQLIntegrityConstraintViolationException;
 
 public class ProveedorDAO {
     private String generarId(Connection conexion) throws SQLException {
@@ -61,6 +62,94 @@ public class ProveedorDAO {
         } finally {
             Conexion.cerrarConexion(conexion);
 
+        }
+    }
+
+    public List<Proveedor> listar() throws SQLException {
+        String sql = "SELECT * FROM proveedor ORDER BY id_proveedor";
+        List<Proveedor> lista = new ArrayList<>();
+
+        try (Connection conexion = Conexion.obtenerConexion();
+             PreparedStatement ps = conexion.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+                Proveedor p = new Proveedor(
+                        rs.getString("id_proveedor"),
+                        rs.getString("nombre_comercial"),
+                        rs.getString("correo"),
+                        rs.getString("telefono"),
+                        rs.getString("rut"),
+                        rs.getString("direccion"),
+                        rs.getString("descripcion"));
+                lista.add(p);
+
+            }
+        }
+
+        return lista;
+    }
+
+    public Proveedor buscarPorId(String idProveedor) throws SQLException {
+        String sql = "SELECT * FROM proveedor WHERE id_proveedor = ?";
+
+        try (Connection conexion = Conexion.obtenerConexion();
+             PreparedStatement ps = conexion.prepareStatement(sql)) {
+
+            ps.setString(1, idProveedor);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return new Proveedor(
+                            rs.getString("id_proveedor"),
+                            rs.getString("nombre_comercial"),
+                            rs.getString("correo"),
+                            rs.getString("telefono"),
+                            rs.getString("rut"),
+                            rs.getString("direccion"),
+                            rs.getString("descripcion"));
+                }
+            }
+        }
+        return null;
+    }
+
+    public void actualizar(Proveedor proveedor) throws SQLException {
+        String sql = "UPDATE proveedor SET nombre_comercial = ?, correo = ?, telefono = ?, "
+                + "rut = ?, direccion = ?, descripcion = ? WHERE id_proveedor = ?";
+
+        try (Connection conexion = Conexion.obtenerConexion();
+             PreparedStatement ps = conexion.prepareStatement(sql)) {
+
+            ps.setString(1, proveedor.getNombreComercial());
+            ps.setString(2, proveedor.getCorreo());
+            ps.setString(3, proveedor.getTelefono());
+            ps.setString(4, proveedor.getRut());
+            ps.setString(5, proveedor.getDireccion());
+            ps.setString(6, proveedor.getDescripcion());
+            ps.setString(7, proveedor.getIdProveedor());
+
+            int filas = ps.executeUpdate();
+            if (filas == 0) {
+                throw new SQLException("No existe el proveedor con ID " + proveedor.getIdProveedor());
+            }
+        }
+    }
+
+    public void eliminar(String idProveedor) throws SQLException {
+        String sql = "DELETE FROM proveedor WHERE id_proveedor = ?";
+
+        try (Connection conexion = Conexion.obtenerConexion();
+             PreparedStatement ps = conexion.prepareStatement(sql)) {
+
+            ps.setString(1, idProveedor);
+
+            int filas = ps.executeUpdate();
+            if (filas == 0) {
+                throw new SQLException("No existe el proveedor con ID " + idProveedor);
+            }
+        } catch (SQLIntegrityConstraintViolationException e) {
+            throw new SQLException("No se puede eliminar el proveedor porque tiene componentes publicados");
         }
     }
 }
