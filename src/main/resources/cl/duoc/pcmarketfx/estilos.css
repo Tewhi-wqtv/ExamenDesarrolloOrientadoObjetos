@@ -1,5 +1,3 @@
-/* CONFIGURACION GENERAL */
-
 .ventana-principal {
     -fx-background-color: #120B21;
     -fx-font-family: "Segoe UI";
@@ -9,8 +7,6 @@
 .label {
     -fx-text-fill: #F8F6FF;
 }
-
-/* ENCABEZADO */
 
 .encabezado {
     -fx-background-color: #1C102F;
@@ -29,8 +25,6 @@
     -fx-text-fill: #C4B5D5;
 }
 
-/* MENU LATERAL */
-
 .menu-lateral {
     -fx-background-color: #24163D;
     -fx-border-color: #432663;
@@ -47,8 +41,6 @@
     -fx-text-fill: #B8A9CD;
     -fx-font-size: 12px;
 }
-
-/* BOTONES */
 
 .button {
     -fx-cursor: hand;
@@ -102,8 +94,6 @@
     -fx-border-color: #432663;
 }
 
-/* CONTENIDO PRINCIPAL */
-
 .contenido-principal {
     -fx-background-color: #120B21;
 }
@@ -113,8 +103,6 @@
     -fx-font-weight: bold;
     -fx-text-fill: #F8F6FF;
 }
-
-/* BUSCADOR */
 
 .barra-busqueda {
     -fx-background-color: #24163D;
@@ -136,7 +124,49 @@
     -fx-border-color: #00E5FF;
 }
 
-/* TABLA */
+.combo-box {
+    -fx-background-color: #190F2B;
+    -fx-border-color: #533478;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 5;
+}
+
+.combo-box:focused {
+    -fx-border-color: #00E5FF;
+}
+
+.combo-box .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: #F8F6FF;
+}
+
+.combo-box .arrow-button {
+    -fx-background-color: transparent;
+}
+
+.combo-box .arrow {
+    -fx-background-color: #BD78FF;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: #24163D;
+    -fx-border-color: #533478;
+}
+
+.combo-box-popup .list-cell {
+    -fx-background-color: #24163D;
+    -fx-text-fill: #F8F6FF;
+    -fx-padding: 10;
+}
+
+.combo-box-popup .list-cell:hover {
+    -fx-background-color: #432663;
+}
+
+.combo-box-popup .list-cell:selected {
+    -fx-background-color: #6636A0;
+}
 
 .table-view {
     -fx-background-color: #24163D;
@@ -192,8 +222,6 @@
     -fx-background-color: #24163D;
 }
 
-/* BARRAS DE DESPLAZAMIENTO */
-
 .scroll-bar {
     -fx-background-color: #190F2B;
 }
@@ -203,14 +231,10 @@
     -fx-background-radius: 6;
 }
 
-/* MENSAJES */
-
 .mensaje {
     -fx-text-fill: #00E5FF;
     -fx-font-size: 12px;
 }
-
-/* PIE DE PAGINA */
 
 .pie-pagina {
     -fx-background-color: #1C102F;

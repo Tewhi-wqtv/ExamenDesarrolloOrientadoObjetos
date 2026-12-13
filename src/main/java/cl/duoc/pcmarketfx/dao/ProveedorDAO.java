@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.sql.SQLIntegrityConstraintViolationException;
 
-public class ProveedorDAO {
+public class ProveedorDAO implements IProveedorDAO{
     private String generarId(Connection conexion) throws SQLException {
         String sqlActualizar = "UPDATE correlativo SET ultimo_numero = ultimo_numero + 1 WHERE prefijo = 'PROV'";
         String sqlConsultar = "SELECT ultimo_numero FROM correlativo WHERE prefijo = 'PROV'";
@@ -64,9 +64,11 @@ public class ProveedorDAO {
         }
     }
 
+    @Override
     public List<Proveedor> listar() throws SQLException {
         String sql = "SELECT * FROM proveedor ORDER BY id_proveedor";
         List<Proveedor> lista = new ArrayList<>();
+
 
         try (Connection conexion = Conexion.obtenerConexion();
              PreparedStatement ps = conexion.prepareStatement(sql);
@@ -150,4 +152,6 @@ public class ProveedorDAO {
             throw new SQLException("No se puede eliminar el proveedor porque tiene componentes publicados");
         }
     }
+
+
 }

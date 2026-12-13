@@ -1,5 +1,6 @@
 package cl.duoc.pcmarketfx.controller;
 
+import cl.duoc.pcmarketfx.dao.ComponenteDAO;
 import cl.duoc.pcmarketfx.model.Componente;
 import cl.duoc.pcmarketfx.model.ComponenteOperacion;
 import cl.duoc.pcmarketfx.model.CalculadoraDescuento;
@@ -11,9 +12,10 @@ import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
+import java.sql.SQLException;
 import java.util.List;
 
- public class MainController {
+public class MainController {
 
     @FXML
     private TableView<Componente> tablaComponentes;
@@ -59,6 +61,9 @@ import java.util.List;
 
     private final CalculadoraDescuento calculadora =
             new CalculadoraDescuento();
+
+    private final ComponenteDAO componenteDAO =
+            new ComponenteDAO();
 
     @FXML
     public void initialize() {
@@ -106,7 +111,25 @@ import java.util.List;
         btnEditar.setDisable(true);
         btnEliminar.setDisable(true);
 
-        lblMensaje.setText("Sistema listo");
+        cargarDesdeBaseDeDatos();
+    }
+
+    private void cargarDesdeBaseDeDatos() {
+
+        try {
+
+            cargarComponentes(componenteDAO.listar());
+
+            lblMensaje.setText("Componentes cargados correctamente: "
+                    + componentes.size());
+
+        } catch (SQLException | IllegalArgumentException |
+                 IllegalStateException e) {
+
+            lblMensaje.setText("Error al cargar los componentes");
+
+            System.out.println("Error: " + e.getMessage());
+        }
     }
 
     public void cargarComponentes(List<Componente> lista) {
