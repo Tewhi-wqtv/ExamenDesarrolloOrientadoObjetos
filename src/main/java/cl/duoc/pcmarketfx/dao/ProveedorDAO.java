@@ -33,8 +33,7 @@ public class ProveedorDAO {
 
     public Proveedor insertar(String nombreComercial, String correo, String telefono,
                               String rut, String direccion, String descripcion) throws SQLException {
-        String sql = "INSERT INTO proveedor (id_proveedor, nombre_comercial, correo, telefono, rut, direccion, descripcion) "
-                + "VALUES (?, ?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO proveedor (id_proveedor, nombre_comercial, correo, telefono, rut, direccion, descripcion) " + "VALUES (?, ?, ?, ?, ?, ?, ?)";
 
         Connection conexion = Conexion.obtenerConexion();
         try {
@@ -115,8 +114,7 @@ public class ProveedorDAO {
     }
 
     public void actualizar(Proveedor proveedor) throws SQLException {
-        String sql = "UPDATE proveedor SET nombre_comercial = ?, correo = ?, telefono = ?, "
-                + "rut = ?, direccion = ?, descripcion = ? WHERE id_proveedor = ?";
+        String sql = "UPDATE proveedor SET nombre_comercial = ?, correo = ?, telefono = ?, " + "rut = ?, direccion = ?, descripcion = ? WHERE id_proveedor = ?";
 
         try (Connection conexion = Conexion.obtenerConexion();
              PreparedStatement ps = conexion.prepareStatement(sql)) {

@@ -53,6 +53,4 @@ CREATE TABLE correlativo (
 );
 
 INSERT INTO correlativo (prefijo, ultimo_numero) VALUES
-    ('CPU', 0), ('GPU', 0), ('RAM', 0), ('ALM', 0),
-    ('MB', 0),  ('PSU', 0), ('REF', 0), ('GAB', 0),
-    ('PROV', 0);
+    ('CPU', 0), ('GPU', 0), ('RAM', 0), ('ALM', 0), ('MB', 0), ('PSU', 0), ('REF', 0), ('GAB', 0),('PROV', 0);
