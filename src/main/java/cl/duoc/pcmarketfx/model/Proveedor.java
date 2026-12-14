@@ -48,7 +48,7 @@ public class Proveedor {
 
     public void setCorreo(String correo) {
         if (correo == null || !correo.matches("[^\\s@]+@[^\\s@]+\\.[^\\s@]+")){
-            throw new IllegalArgumentException("El correo no es valido");
+            throw new IllegalArgumentException("El correo debe tener un @ y un punto. ejemplo: correo@ejemplo.com");
         }
         if (correo.length()> 100){
             throw new IllegalArgumentException("El correo no puede superar los 100 caracteres");
