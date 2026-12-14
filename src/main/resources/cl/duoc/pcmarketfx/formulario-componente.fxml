@@ -6,7 +6,7 @@
 
 <VBox xmlns:fx="http://javafx.com/fxml"
       fx:controller="cl.duoc.pcmarketfx.controller.FormularioController"
-      spacing="15.0" prefWidth="520.0"
+      spacing="15.0" prefWidth="680.0"
       styleClass="ventana-principal"
       stylesheets="@estilos.css">
 
@@ -19,8 +19,35 @@
 
     <GridPane hgap="12.0" vgap="10.0">
         <Label text="Proveedor:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-        <ComboBox fx:id="cmbProveedor" prefWidth="300.0" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <VBox spacing="8.0"
+              prefWidth="480.0"
+              GridPane.rowIndex="0"
+              GridPane.columnIndex="1">
 
+            <ComboBox fx:id="cmbProveedor"
+                      prefWidth="480.0"
+                      maxWidth="Infinity"/>
+
+            <HBox spacing="10.0" alignment="CENTER_LEFT">
+
+                <Button text="+ Nuevo"
+                        minWidth="110.0"
+                        styleClass="boton-menu"
+                        onAction="#registrarProveedor"/>
+
+                <Button text="Editar"
+                        minWidth="110.0"
+                        styleClass="boton-menu"
+                        onAction="#editarProveedor"/>
+
+                <Button text="Eliminar"
+                        minWidth="110.0"
+                        styleClass="boton-menu"
+                        onAction="#eliminarProveedor"/>
+
+            </HBox>
+
+        </VBox>
         <Label text="Categoría:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
         <ComboBox fx:id="cmbCategoria" prefWidth="300.0" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
 

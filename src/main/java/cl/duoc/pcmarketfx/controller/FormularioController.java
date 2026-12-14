@@ -17,6 +17,14 @@ import javafx.util.StringConverter;
 import java.sql.SQLException;
 import cl.duoc.pcmarketfx.repository.ProveedorRepository;
 import cl.duoc.pcmarketfx.repository.ComponenteRepository;
+import javafx.scene.control.Dialog;
+import javafx.scene.control.DialogPane;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.ButtonBar;
+import javafx.scene.layout.GridPane;
+import javafx.geometry.Insets;
+import javafx.event.ActionEvent;
+import javafx.scene.control.Alert;
 
 public class FormularioController {
 
@@ -46,10 +54,10 @@ public class FormularioController {
     @FXML private Button btnGuardar;
     @FXML private Button btnCancelar;
 
-    // ===== Datos del controlador =====
     private final ComponenteRepository componenteRepository = new ComponenteRepository();    private final ProveedorRepository proveedorRepository = new ProveedorRepository();
     private Componente componenteEditar;
     private boolean guardado = false;
+    private boolean proveedorModificado = false;
 
 
     @FXML
@@ -227,6 +235,244 @@ public class FormularioController {
         }
     }
 
+    @FXML
+    private void registrarProveedor() {
+        abrirFormularioProveedor(null);
+    }
+
+    @FXML
+    private void editarProveedor() {
+
+        Proveedor seleccionado = cmbProveedor.getValue();
+
+        if (seleccionado == null) {
+            lblMensaje.setText("Debe seleccionar un proveedor");
+            return;
+        }
+
+        abrirFormularioProveedor(seleccionado);
+    }
+    @FXML
+    private void eliminarProveedor() {
+
+        Proveedor seleccionado = cmbProveedor.getValue();
+
+        if (seleccionado == null) {
+
+            lblMensaje.setText("Debe seleccionar un proveedor");
+
+            return;
+        }
+
+        Alert confirmacion = new Alert(
+                Alert.AlertType.CONFIRMATION
+        );
+
+        confirmacion.initOwner(
+                cmbProveedor.getScene().getWindow()
+        );
+
+        confirmacion.setTitle("Eliminar proveedor");
+
+        confirmacion.setHeaderText(
+                "¿Desea eliminar el proveedor seleccionado?"
+        );
+
+        confirmacion.setContentText(
+                "ID: " + seleccionado.getIdProveedor()
+                        + "\nProveedor: "
+                        + seleccionado.getNombreComercial()
+        );
+
+        ButtonType respuesta = confirmacion.showAndWait()
+                .orElse(ButtonType.CANCEL);
+
+        if (respuesta != ButtonType.OK) {
+
+            lblMensaje.setText("Eliminación cancelada");
+
+            return;
+        }
+
+        try {
+
+            proveedorRepository.eliminar(
+                    seleccionado.getIdProveedor()
+            );
+
+            cmbProveedor.getItems().remove(seleccionado);
+
+            cmbProveedor.getSelectionModel().clearSelection();
+
+            cmbProveedor.setValue(null);
+
+            proveedorModificado = true;
+
+            lblMensaje.setText(
+                    "Proveedor eliminado correctamente"
+            );
+
+        } catch (SQLException | IllegalStateException e) {
+
+            lblMensaje.setText(e.getMessage());
+        }
+    }
+
+    private void abrirFormularioProveedor(Proveedor proveedorEditar) {
+
+        boolean editando = proveedorEditar != null;
+
+        Dialog<ButtonType> dialogo = new Dialog<>();
+
+        dialogo.setTitle(editando
+                ? "Editar proveedor"
+                : "Registrar proveedor");
+
+        dialogo.initOwner(cmbProveedor.getScene().getWindow());
+
+        DialogPane panel = dialogo.getDialogPane();
+
+        panel.getStylesheets().add(
+                getClass().getResource(
+                        "/cl/duoc/pcmarketfx/estilos.css"
+                ).toExternalForm()
+        );
+
+        panel.getStyleClass().add("ventana-principal");
+        panel.setPrefWidth(480);
+
+        ButtonType guardar = new ButtonType(
+                "Guardar", ButtonBar.ButtonData.OK_DONE
+        );
+
+        ButtonType cancelar = new ButtonType(
+                "Cancelar", ButtonBar.ButtonData.CANCEL_CLOSE
+        );
+
+        panel.getButtonTypes().addAll(cancelar, guardar);
+
+        TextField nombre = new TextField();
+        TextField correo = new TextField();
+        TextField telefono = new TextField();
+        TextField rut = new TextField();
+        TextField direccion = new TextField();
+        TextField descripcion = new TextField();
+
+        nombre.setPromptText("Nombre comercial");
+        correo.setPromptText("contacto@ejemplo.cl");
+        telefono.setPromptText("912345678");
+        rut.setPromptText("12.345.678-5");
+        direccion.setPromptText("Dirección comercial");
+        descripcion.setPromptText("Descripción del proveedor");
+
+        if (editando) {
+            nombre.setText(proveedorEditar.getNombreComercial());
+            correo.setText(proveedorEditar.getCorreo());
+            telefono.setText(proveedorEditar.getTelefono());
+            rut.setText(proveedorEditar.getRut());
+            direccion.setText(proveedorEditar.getDireccion());
+            descripcion.setText(proveedorEditar.getDescripcion());
+        }
+
+        GridPane campos = new GridPane();
+
+        campos.setHgap(12);
+        campos.setVgap(10);
+        campos.setPadding(new Insets(15));
+
+        campos.addRow(0, new Label("Nombre comercial:"), nombre);
+        campos.addRow(1, new Label("Correo:"), correo);
+        campos.addRow(2, new Label("Teléfono:"), telefono);
+        campos.addRow(3, new Label("RUT:"), rut);
+        campos.addRow(4, new Label("Dirección:"), direccion);
+        campos.addRow(5, new Label("Descripción:"), descripcion);
+
+        Label mensaje = new Label();
+
+        mensaje.getStyleClass().add("mensaje");
+        mensaje.setWrapText(true);
+        mensaje.setMaxWidth(420);
+
+        VBox contenido = new VBox(10, campos, mensaje);
+
+        panel.setContent(contenido);
+
+        Button botonGuardar = (Button) panel.lookupButton(guardar);
+        Button botonCancelar = (Button) panel.lookupButton(cancelar);
+
+        botonGuardar.getStyleClass().add("boton-registrar");
+        botonCancelar.getStyleClass().add("boton-menu");
+
+        botonGuardar.addEventFilter(ActionEvent.ACTION, evento -> {
+
+            try {
+
+                Proveedor resultado;
+
+                if (editando) {
+
+                    resultado = new Proveedor(
+                            proveedorEditar.getIdProveedor(),
+                            nombre.getText().trim(),
+                            correo.getText().trim(),
+                            telefono.getText().trim(),
+                            rut.getText().trim(),
+                            direccion.getText().trim(),
+                            descripcion.getText().trim()
+                    );
+
+                    proveedorRepository.actualizar(resultado);
+
+                    int indice = cmbProveedor.getItems()
+                            .indexOf(proveedorEditar);
+
+                    cmbProveedor.getItems().set(indice, resultado);
+
+                    proveedorModificado = true;
+
+                    lblMensaje.setText(
+                            "Proveedor actualizado correctamente"
+                    );
+
+                } else {
+
+                    resultado = proveedorRepository.insertar(
+                            nombre.getText().trim(),
+                            correo.getText().trim(),
+                            telefono.getText().trim(),
+                            rut.getText().trim(),
+                            direccion.getText().trim(),
+                            descripcion.getText().trim()
+                    );
+
+                    cmbProveedor.getItems().add(resultado);
+
+                    proveedorModificado = true;
+
+                    lblMensaje.setText(
+                            "Proveedor registrado correctamente"
+                    );
+                }
+
+                cmbProveedor.setValue(resultado);
+
+            } catch (IllegalArgumentException e) {
+
+                mensaje.setText(e.getMessage());
+                evento.consume();
+
+            } catch (SQLException | IllegalStateException e) {
+
+                mensaje.setText(
+                        "Error en la base de datos: " + e.getMessage()
+                );
+
+                evento.consume();
+            }
+        });
+
+        dialogo.showAndWait();
+    }
 
     @FXML
     private void cancelar() {
@@ -240,5 +486,8 @@ public class FormularioController {
 
     public boolean isGuardado() {
         return guardado;
+    }
+    public boolean isProveedorModificado() {
+        return proveedorModificado;
     }
 }

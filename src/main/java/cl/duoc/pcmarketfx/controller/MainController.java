@@ -297,6 +297,15 @@ public class MainController {
                     }
                 }
 
+            } else if (controlador.isProveedorModificado()) {
+
+                if (cargarDesdeBaseDeDatos()) {
+
+                    lblMensaje.setText(
+                            "Cambios de proveedores guardados correctamente"
+                    );
+                }
+
             } else {
 
                 lblMensaje.setText("Operación cancelada");
