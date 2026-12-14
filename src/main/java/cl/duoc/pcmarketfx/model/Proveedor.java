@@ -73,8 +73,8 @@ public class Proveedor {
     }
 
     public void setRut(String rut) {
-        if (rut == null || !rut.matches("[0-9]{1,2}\\.[0-9]{3}\\.[0-9]{3}-[0-9kK]")){
-            throw new IllegalArgumentException("El formato del RUT no es valido");
+        if (rut == null || !rut.matches("[0-9]{1,2}\\.[0-9]{3}\\.[0-9]{3}-[0-9kK]")) {
+            throw new IllegalArgumentException("RUT inválido. Ej: 12.345.678-5");
         }
         this.rut = rut;
     }
