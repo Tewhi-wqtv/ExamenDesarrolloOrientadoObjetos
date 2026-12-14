@@ -20,6 +20,7 @@ import javafx.stage.Stage;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.List;
+import java.util.Locale;
 
 public class MainController {
 
@@ -126,7 +127,19 @@ public class MainController {
                 new ReadOnlyDoubleWrapper(
                         calculadora.calcularPrecio(
                                 dato.getValue(), componentes)));
+        colPrecio.setCellFactory(columna -> new TableCell<>() {
+            @Override
+            protected void updateItem(Number precio, boolean vacio) {
+                super.updateItem(precio, vacio);
+                if (vacio || precio == null) {
+                    setText(null);
+                } else {
+                    setText(String.format(Locale.of("es", "CL"), "$%,.0f", precio.doubleValue()));
+                }
+            }
+        });
     }
+
 
     public boolean cargarDesdeBaseDeDatos() {
 
